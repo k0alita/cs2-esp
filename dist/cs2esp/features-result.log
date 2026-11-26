@@ -1,0 +1,54 @@
+PASS: read own process memory
+PASS: failed reads counted
+PASS: entity lookup regression
+PASS: update thread collects allies and enemies and resolves local position
+PASS: read engine crosshair identifier and resolve enemy pawn
+PASS: team filters and unavailable team
+PASS: distance conversion
+PASS: aim selects nearest projected point inside radius
+PASS: aim handles empty candidates and invalid radius
+PASS: aim paused by menu, focus, death, stale data, released key or disabled switch
+PASS: aim activation key mapping
+PASS: aim intensity changes correction speed and preserves direction
+PASS: aim movement bounded per frame
+PASS: aim dead zone and invalid time produce no movement
+PASS: aim resets fractional movement on target change
+PASS: aim smoothing at 60 and 120 frames per second
+PASS: instalock emits full rounded correction without smoothing
+PASS: both aim modes use lower head/neck point and preserve torso height
+PASS: instalock ignores invalid coordinates and centered targets
+PASS: autofire requires alignment and enabled switch and respects cooldown
+PASS: combined input has relative movement followed by balanced click
+PASS: autofire works without movement and disabled actions emit no events
+PASS: trigger rejects invalid crosshair entity indexes
+PASS: trigger filters allies, dead entities, self and invalid teams
+PASS: trigger uses reported crosshair target rather than nearest projected point
+PASS: trigger fails closed on allies, unknown targets and unavailable identifier
+PASS: trigger reaction resets on target loss and change
+PASS: trigger supports zero reaction delay and never accepts absent target
+PASS: save settings atomically
+PASS: settings round trip
+PASS: aim preferences persist
+PASS: instalock and autofire preferences persist
+PASS: trigger settings persist
+PASS: replace saved configuration
+PASS: reject malformed and clamp oversized settings
+PASS: aim configuration rejects malformed values and clamps ranges
+PASS: aim disabled by default with left Alt binding
+PASS: new actions default off and their configuration is validated
+PASS: trigger defaults off with automatic activation and validates configuration
+PASS: logger disabled by default
+PASS: logger rotation and size limits
+PASS: D3D / composition initialization
+PASS: menu captures mouse when open
+PASS: overlay passes clicks when menu closed
+PASS: client coordinates follow window movement
+PASS: swapchain resize
+PASS: render menu and capture real framebuffer
+PASS: render teams tab
+PASS: render system tab
+PASS: render aim tab while input remains paused
+PASS: render instalock while menu blocks automatic input
+PASS: render autofire without sending real clicks
+PASS: render standalone trigger with aim and autofire enabled while menu prevents all input
+PASS: presentation and device status

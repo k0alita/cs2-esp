@@ -1,0 +1,10 @@
+-- Configuring incomplete, errors occurred!
+CMake Error at CMakeLists.txt:2 (project):
+  Generator
+
+    Visual Studio 18 2026
+
+  could not find any instance of Visual Studio.
+
+
+

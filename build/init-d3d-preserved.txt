@@ -1,0 +1,56 @@
+bool InitD3D(HWND hwnd) {
+    using Microsoft::WRL::ComPtr;
+    ComPtr<ID3D11Device> device;
+    ComPtr<ID3D11DeviceContext> context;
+    if (FAILED(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr,
+        D3D11_CREATE_DEVICE_BGRA_SUPPORT, nullptr, 0, D3D11_SDK_VERSION,
+        device.GetAddressOf(), nullptr, context.GetAddressOf()))) return false;
+
+    ComPtr<IDXGIDevice> dxgiDevice;
+    ComPtr<IDXGIAdapter> adapter;
+    ComPtr<IDXGIFactory2> factory;
+    if (FAILED(device.As(&dxgiDevice))) return false;
+    if (FAILED(dxgiDevice->GetAdapter(adapter.GetAddressOf()))) return false;
+    if (FAILED(adapter->GetParent(IID_PPV_ARGS(factory.GetAddressOf())))) return false;
+
+    DXGI_SWAP_CHAIN_DESC1 sd{};
+    sd.Width = static_cast<UINT>(g_screenW);
+    sd.Height = static_cast<UINT>(g_screenH);
+    sd.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    sd.SampleDesc.Count = 1;
+    sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+    sd.BufferCount = 2;
+    sd.Scaling = DXGI_SCALING_STRETCH;
+    sd.SwapEffect = DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL;
+    sd.AlphaMode = DXGI_ALPHA_MODE_PREMULTIPLIED;
+
+    ComPtr<IDXGISwapChain1> swap;
+    if (FAILED(factory->CreateSwapChainForComposition(device.Get(), &sd, nullptr,
+        swap.GetAddressOf()))) return false;
+
+    ComPtr<ID3D11Texture2D> back;
+    ComPtr<ID3D11RenderTargetView> rtv;
+    if (FAILED(swap->GetBuffer(0, IID_PPV_ARGS(back.GetAddressOf())))) return false;
+    if (FAILED(device->CreateRenderTargetView(back.Get(), nullptr, rtv.GetAddressOf()))) return false;
+
+    ComPtr<IDCompositionDevice> composition;
+    ComPtr<IDCompositionTarget> target;
+    ComPtr<IDCompositionVisual> visual;
+    if (FAILED(DCompositionCreateDevice(dxgiDevice.Get(),
+        IID_PPV_ARGS(composition.GetAddressOf())))) return false;
+    if (FAILED(composition->CreateTargetForHwnd(hwnd, TRUE, target.GetAddressOf()))) return false;
+    if (FAILED(composition->CreateVisual(visual.GetAddressOf()))) return false;
+    if (FAILED(visual->SetContent(swap.Get()))) return false;
+    if (FAILED(target->SetRoot(visual.Get()))) return false;
+    if (FAILED(composition->Commit())) return false;
+
+    g_dev = device.Detach();
+    g_ctx = context.Detach();
+    g_swap = swap.Detach();
+    g_rtv = rtv.Detach();
+    g_compDevice = composition;
+    g_compTarget = target;
+    g_compVisual = visual;
+    return true;
+}
+

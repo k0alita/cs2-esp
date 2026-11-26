@@ -1,0 +1,40 @@
+{
+  "Removed": [
+    "D:\\PruebaXD\\cs2esp\\dist\\cs2esp-fixed-x64-Release",
+    "D:\\PruebaXD\\cs2esp\\dist\\cs2esp-v2-f6-x64-Release",
+    "D:\\PruebaXD\\cs2esp\\dist\\cs2esp-v3-aim-x64-Release",
+    "D:\\PruebaXD\\cs2esp\\dist\\cs2esp-x64-Release",
+    "D:\\PruebaXD\\cs2esp\\dist\\cs2esp-fixed-x64-Release.zip",
+    "D:\\PruebaXD\\cs2esp\\dist\\cs2esp-v2-f6-x64-Release.zip",
+    "D:\\PruebaXD\\cs2esp\\dist\\cs2esp-v3-aim-x64-Release.zip",
+    "D:\\PruebaXD\\cs2esp\\dist\\cs2esp-x64-Release.zip",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\build.log",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\cs2esp-fixed.exe",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\cs2esp-menu.exe",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\cs2esp-v2-f6.exe",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\cs2esp-v2.exe",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\cs2esp-v3-aim.exe",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\cs2esp.exe",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\dumpbin-headers.txt",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\imgui_draw.obj",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\imgui_impl_dx11.obj",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\imgui_impl_win32.obj",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\imgui_tables.obj",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\imgui_widgets.obj",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\imgui.obj",
+    "D:\\PruebaXD\\cs2esp\\build\\x64\\Release\\main.obj"
+  ],
+  "PreservedRuntimeData": [
+    "D:\\PruebaXD\\cs2esp\\dist\\cs2esp-x64-Release\\cs2esp.log"
+  ],
+  "Failures": [],
+  "ReleaseExecutables": [
+    "cs2esp.exe"
+  ],
+  "Distribution": [
+    "cs2esp",
+    "cs2esp-x64-Release.zip"
+  ],
+  "PublishedSHA256": "0816E27FA9A89447EC7023C10A89BF7E4012553F426BD7C1EC81DE0798252A47",
+  "HeadHeight": 64
+}
